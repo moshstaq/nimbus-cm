@@ -3,10 +3,10 @@ name: Deploy nimbus-site to AKS
 on:
     push:
         branches: ["main"]
-        paths: # only redeploy when the site or manifests change
+        paths:
             - "nimbus-site/**"
             - "k8s/**"
-            - ".github/workflows/deploy-aks.yml" # match your workflow file name
+            - ".github/workflows/build.yml" # match your workflow file name
     workflow_dispatch: # manual "Run workflow" button
 
 permissions:
