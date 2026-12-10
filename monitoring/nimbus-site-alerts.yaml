@@ -1,0 +1,19 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: nimbus-site-alerts
+  namespace: monitoring
+  labels:
+    release: kps            # the chart's Prometheus only loads rules carrying this label
+spec:
+  groups:
+    - name: nimbus-site
+      rules:
+        - alert: NimbusSiteBelowMinReplicas
+          expr: kube_deployment_status_replicas_available{namespace="default", deployment="nimbus-site"} < 2
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: "nimbus-site has fewer than 2 available replicas"
+            description: "Only {{ $value }} replica(s) available for 2+ minutes - redundancy lost."
